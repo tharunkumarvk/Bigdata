@@ -142,7 +142,8 @@ def load_assets():
 try:
     model, encoders, columns = load_assets()
 except Exception as e:
-    st.error("Error loading model. Please ensure 'diabetic_xgboost_model.pkl' exists in the directory.")
+    st.error(f"Error loading model: {e}")
+    st.info("If deploying to Streamlit Cloud, make sure 'diabetic_xgboost_model.pkl' is uploaded to your GitHub repository.")
     st.stop()
 
 # --- Sidebar ---
